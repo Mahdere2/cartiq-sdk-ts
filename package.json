@@ -1,0 +1,73 @@
+{
+  "name": "@cartiq/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript client for the CartIQ market API: grounded commerce search, product, offer and market-intelligence tools.",
+  "license": "MIT",
+  "author": "CartIQ",
+  "homepage": "https://www.cartiq.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cartiq-ai/sdk-ts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cartiq-ai/sdk-ts/issues"
+  },
+  "keywords": [
+    "cartiq",
+    "commerce",
+    "shopping",
+    "ai",
+    "agents",
+    "product-search",
+    "sdk",
+    "openapi"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "spec",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "generate": "openapi-typescript spec/openapi.json -o src/generated/openapi.ts && biome format --write src/generated/openapi.ts",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsup",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^20.19.0",
+    "openapi-typescript": "^7.13.0",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
